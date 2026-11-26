@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oriqube provides engineering capacity for startups building data and AI products: full-stack, AI and RAG, data pipelines, DevOps and security.">
+<title>Oriqube</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, credible engineering partner page for startup founders
+   IDEA an architect's monograph: one exact drawing of the system we build, wide margins
+   PICTURE the data-to-product pipeline as a row of stations, the founder's product in safety yellow
+   COLOUR white ground, black ink, concrete #d8d8d4 planes, one yellow element; night #1a1a19
+   TYPE Hanken Grotesk 800 for headings, 400/500 for text
+   LAYOUT title top-left, pipeline full width beneath; sections as bands; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededeb);--mute:light-dark(#555552,#a9a9a4);--plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#111111,#ededeb);--soft:light-dark(#f2f2ef,#222220);--y:#ffe600;--yink:#111111}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,-apple-system,Segoe UI,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--plane);padding:14px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink);text-decoration:underline}
+h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance;max-width:20ch}
+h2{font-weight:800;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h3{font-weight:700;font-size:19px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.facts{display:grid;gap:10px;border-left:2px solid var(--line);padding-left:18px}
+.facts div{font-weight:500}
+.facts span{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;font-weight:700;text-decoration:none;border:2px solid var(--line)}
+.btn.primary{background:var(--y);color:var(--yink);border-color:var(--yink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pipe{background:var(--soft);border:1px solid var(--plane);padding:clamp(18px,3vw,32px)}
+.pipe-cap{font-size:14px;color:var(--mute);margin:0 0 16px}
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.st{position:relative;background:var(--bg);border:2px solid var(--line);padding:16px 14px 18px;min-height:190px}
+.st:not(:last-child)::after{content:"";position:absolute;top:50%;right:-28px;width:28px;height:2px;background:var(--line)}
+.st:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 6px);right:-30px;border:7px solid transparent;border-left:9px solid var(--line);border-right:0;z-index:1}
+.st.you{background:var(--y);color:var(--yink);border-color:var(--yink)}
+.st b{display:block;font-weight:800;font-size:17px;line-height:1.2;margin-bottom:10px}
+.st small{display:block;font-size:14px;line-height:1.45;color:inherit;opacity:.8}
+.st .n{display:block;width:34px;height:34px;border:2px solid currentColor;border-radius:50%;margin-bottom:12px;position:relative}
+.st .n::after{content:"";position:absolute;inset:8px;background:currentColor;border-radius:50%}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{border-top:2px solid var(--line);padding-top:16px}
+.tag{display:inline-block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.card ul{margin:10px 0 0;padding-left:18px}
+.card li{margin-bottom:6px}
+.stack-line{font-size:14px;color:var(--mute);margin-top:10px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--plane)}
+.svc div{padding:18px 18px 18px 0;border-bottom:1px solid var(--plane)}
+.svc b{display:block;font-weight:700;margin-bottom:4px}
+.svc span{color:var(--mute);font-size:15px}
+.plane{background:var(--plane)}
+.plane .card{border-color:var(--ink)}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.person{background:var(--bg);padding:18px;border:1px solid var(--ink)}
+.person b{display:block;font-weight:800;font-size:17px;margin-bottom:4px}
+.person span{font-size:15px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{border-top:2px solid var(--line);padding-top:14px}
+.steps b{display:block;font-weight:700;margin-bottom:6px}
+.steps span{color:var(--mute);font-size:15px}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tech span{border:1px solid var(--plane);padding:6px 10px;font-size:14px;font-weight:500;white-space:nowrap}
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.contact .lead{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.clist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.clist div{border-top:2px solid var(--y);padding-top:12px}
+.clist span{display:block;font-size:14px;opacity:.75;margin-bottom:4px}
+.clist a,.clist strong{font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+.clist a:hover{text-decoration:underline}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--plane)}
+@media(max-width:960px){.stations{grid-template-columns:repeat(3,minmax(0,1fr))}.st:nth-child(3)::after,.st:nth-child(3)::before{display:none}.team,.clist{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero-top{grid-template-columns:minmax(0,1fr)}.grid3,.svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stations{grid-template-columns:minmax(0,1fr);gap:22px}.st{min-height:0}.st::after,.st::before{display:none!important}.st:not(:last-child){margin-bottom:0}.st:not(:last-child) .n{margin-bottom:8px}.stations .st:not(:last-child)::after{display:block!important;content:"";top:auto;bottom:-22px;right:auto;left:30px;width:2px;height:22px}.team,.clist,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.st{transition:transform .2s}.st:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Oriqube</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#team">Team</a>
+      <a href="#process">How we work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <h1>Engineering capacity for startups building data and AI products</h1>
+        <p class="lead">I lead a small team that builds and maintains full-stack products, AI features and the data infrastructure under them, working with founders on an ongoing monthly basis.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Start a conversation</a>
+          <a class="btn" href="#work">See selected work</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="At a glance">
+        <div>20+ clients delivered for<span>Across fintech and investment data, healthcare, e-commerce and marketing</span></div>
+        <div>Full-stack, AI and data engineering<span>Next.js, Node.js, PHP, PostgreSQL, pgvector, OpenAI</span></div>
+        <div>A team covering AI, databases, DevOps and security<span>One point of contact, one delivery lead</span></div>
+        <div>Monthly engagements<span>Sized to your roadmap, not a fixed headcount</span></div>
+      </div>
+    </div>
+
+    <div class="pipe">
+      <p class="pipe-cap">What we typically build: the path from raw data to the product your customers use.</p>
+      <ol class="stations">
+        <li class="st"><i class="n" aria-hidden="true"></i><b>Data in</b><small>Files, partner feeds, scraped sources, third-party APIs</small></li>
+        <li class="st"><i class="n" aria-hidden="true"></i><b>Ingestion and ETL</b><small>Cleaning, normalisation, deduplication, scheduled jobs</small></li>
+        <li class="st"><i class="n" aria-hidden="true"></i><b>Database and vectors</b><small>PostgreSQL, Prisma, pgvector embeddings, Redis</small></li>
+        <li class="st"><i class="n" aria-hidden="true"></i><b>APIs and AI layer</b><small>REST and GraphQL APIs, RAG retrieval, LLM integrations</small></li>
+        <li class="st you"><i class="n" aria-hidden="true"></i><b>Your product</b><small>Web app, AI assistant, internal dashboards, admin and CMS</small></li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">We have delivered for 20+ clients. Most of that work is under NDA, so clients are described rather than named.</p>
+    <div class="grid3" style="margin-top:28px">
+      <article class="card">
+        <span class="tag">US investment-data company · 2025 to present</span>
+        <h3>AI assistant and investor-data platform</h3>
+        <p>Building and running the production platform behind a structured investor database, and the AI features on top of it.</p>
+        <ul>
+          <li>RAG pipelines and retrieval-augmented knowledge systems over investor records</li>
+          <li>LLM integrations and AI-powered automation workflows</li>
+          <li>Production web apps, backend APIs and data dashboards, maintained and extended</li>
+        </ul>
+        <p class="stack-line">Next.js, Payload CMS, Prisma, PostgreSQL, pgvector, OpenAI, Docker</p>
+      </article>
+      <article class="card">
+        <span class="tag">Medical supplies group · 2025</span>
+        <h3>E-commerce, dashboards and microservices</h3>
+        <p>End-to-end development of customer-facing sites and the services behind them.</p>
+        <ul>
+          <li>Responsive websites, dashboards and e-commerce platforms</li>
+          <li>SQL and NoSQL data layers, REST APIs, message brokers for low-latency communication</li>
+          <li>Dockerised microservices on AWS ECS with secure authentication</li>
+        </ul>
+        <p class="stack-line">React, Node.js, PostgreSQL, MongoDB, Docker, AWS ECS</p>
+      </article>
+      <article class="card">
+        <span class="tag">Marketing firm · 2022 to 2025</span>
+        <h3>Forecasting dashboards and reporting</h3>
+        <p>Data tools that helped the business plan demand and report on operations.</p>
+        <ul>
+          <li>ML-enabled dashboards with demand forecasting</li>
+          <li>Data analysis and business reporting to improve operational efficiency</li>
+        </ul>
+        <p class="stack-line">Python, scikit-learn, SQL, JavaScript</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band plane" id="services">
+  <div class="wrap">
+    <h2>What we take on</h2>
+    <div class="svc">
+      <div><b>Full-stack product development</b><span>New features, MVPs and ongoing product work</span></div>
+      <div><b>Backend and API engineering</b><span>REST and GraphQL APIs, auth, integrations</span></div>
+      <div><b>AI applications</b><span>LLM features, assistants, automation workflows</span></div>
+      <div><b>RAG and vector search</b><span>Embeddings, pgvector, retrieval over your own data</span></div>
+      <div><b>Data pipelines and ETL</b><span>Ingestion, cleaning and normalisation at scale</span></div>
+      <div><b>Dashboards and internal tools</b><span>Admin panels, reporting, CMS setups</span></div>
+      <div><b>Database architecture</b><span>Schema design, performance, migrations</span></div>
+      <div><b>Deployment and DevOps</b><span>Docker, AWS, CI/CD, Vercel, Supabase</span></div>
+      <div><b>Security reviews</b><span>Hardening and secure-by-default practices</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band plane" id="team" style="padding-top:0">
+  <div class="wrap">
+    <h2>The team</h2>
+    <div class="team">
+      <div class="person"><b>Mahashweta Choudhury</b><span>Engineering lead and full-stack AI engineer. Runs delivery and is your point of contact.</span></div>
+      <div class="person"><b>AI engineer</b><span>LLM applications, RAG systems and model integration.</span></div>
+      <div class="person"><b>Database and DevOps engineer</b><span>Data modelling, performance, infrastructure and deployment.</span></div>
+      <div class="person"><b>Cybersecurity specialist</b><span>Application security, access control and hardening.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>How an engagement works</h2>
+    <ol class="steps">
+      <li><b>Short intro call</b><span>We learn what you are building and where the bottlenecks are.</span></li>
+      <li><b>Scope and proposal</b><span>A clear plan, the people involved and a fixed monthly fee.</span></li>
+      <li><b>Build in your stack</b><span>We work in your repo and tools, with regular progress updates.</span></li>
+      <li><b>Adjust month to month</b><span>Scale effort up or down as your roadmap changes.</span></li>
+    </ol>
+    <h3 style="margin-top:36px">Technologies we use</h3>
+    <div class="tech">
+      <span>TypeScript</span><span>JavaScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>PHP</span><span>Payload CMS</span><span>Python</span><span>Flask</span><span>Django</span><span>PostgreSQL</span><span>Prisma</span><span>pgvector</span><span>MySQL</span><span>MongoDB</span><span>Redis</span><span>OpenAI</span><span>PyTorch</span><span>TensorFlow</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Vercel</span><span>Supabase</span><span>CI/CD</span>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Need more engineering capacity?</h2>
+    <p class="lead">Tell me what you are building and where the team is stretched.</p>
+    <div class="clist">
+      <div><span>Email</span><a href="mailto:mahashweta2000elina@gmail.com">mahashweta2000elina@gmail.com</a></div>
+      <div><span>WhatsApp</span><strong>+91 70866 80594</strong></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/mahashwetach">linkedin.com/in/mahashwetach</a></div>
+      <div><span>GitHub</span><a href="https://github.com/mahashwetach">github.com/mahashwetach</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Oriqube · Engineering partner for startups · Led by Mahashweta Choudhury · Based in India, working with teams worldwide</div>
+</footer>
+</body>
+</html>
